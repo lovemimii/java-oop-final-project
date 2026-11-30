@@ -1,0 +1,15 @@
+# This file will contain the data for the characters in the Marvel Universe. It will be used to create the character objects in the program.
+# The data will be in the following format:
+# Type,Name,Home,Intelligence,Speed,Strength,Durability,Power,Combat
+# The following is an example of the data for the character "Spider-Man":
+# Spider-Man,90,55,60,70,80,85
+# Please note that the data is not real and is only for demonstration purposes. The data is not accurate and should not be used for any other purpose than to demonstrate the functionality of the program.
+# Please follow the format of the data to ensure that the program can read the data correctly. The data should be in a CSV format and should not contain any special characters or spaces. 
+Type,Name,Home,Intelligence,Speed,Strength,Durability,Power,Combat
+Hero,Spider-Man,Earth-616,90,55,75,74,85,60
+Hero,Iron Man,Earth-616,100,85,85,100,64,70
+Hero,Captain America,Earth-616,69,55,55,60,100,80
+Hero,Thor,Asgard,69,100,100,100,85,90
+Villain,Thanos,Titan,100,100,100,100,80,95
+Villain,Loki,Jotunheim,88,63,70,100,60,75
+Villain,Doctor Doom,Latveria,100,63,85,100,84,85

@@ -1,0 +1,74 @@
+// this will be the main class for the project and will contain the main method to run the application
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+
+public class App {
+    public static void main(String[] args) throws Exception {
+        // Load all Heroes and Villains from characters.csv via CharacterRoster
+        CharacterRoster roster = new CharacterRoster();
+
+        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+
+        // Route 1: Serve the HTML5 interface
+        server.createContext("/", exchange -> {
+            try (InputStream is = App.class.getResourceAsStream("index.html")) {
+                if (is == null) {
+                    sendResponse(exchange, 404, "text/plain; charset=UTF-8",
+                        "index.html not found! Make sure index.html is inside the src/ folder next to App.java.".getBytes(StandardCharsets.UTF_8));
+                    return;
+                }
+                sendResponse(exchange, 200, "text/html; charset=UTF-8", is.readAllBytes());
+            } catch (Exception e) {
+                e.printStackTrace();
+                sendResponse(exchange, 500, "text/plain; charset=UTF-8",
+                    ("Server error: " + e.getMessage()).getBytes(StandardCharsets.UTF_8));
+            }
+        });
+
+        // Route 2: Serve all characters (Heroes + Villains) as JSON
+        server.createContext("/api/characters", exchange -> {
+            sendJsonList(exchange, roster.getAllCharacters());
+        });
+
+        // Route 3: Serve only Heroes as JSON
+        server.createContext("/api/heroes", exchange -> {
+            sendJsonList(exchange, roster.getByAlignment("Hero"));
+        });
+
+        // Route 4: Serve only Villains as JSON
+        server.createContext("/api/villains", exchange -> {
+            sendJsonList(exchange, roster.getByAlignment("Villain"));
+        });
+
+        server.start();
+        System.out.println("Server running! Open http://localhost:8080 in your browser");
+        System.out.println("Loaded " + roster.getAllCharacters().size() + " characters from CSV.");
+    }
+
+    // Helper method to serialize any list of MarvelCharacter objects to JSON
+    private static void sendJsonList(HttpExchange exchange, List<MarvelCharacter> list) throws IOException {
+        try {
+            String json = "[" + String.join(",", list.stream().map(MarvelCharacter::toJson).toList()) + "]";
+            sendResponse(exchange, 200, "application/json; charset=UTF-8", json.getBytes(StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            e.printStackTrace();
+            sendResponse(exchange, 500, "text/plain; charset=UTF-8",
+                ("JSON error: " + e.getMessage()).getBytes(StandardCharsets.UTF_8));
+        }
+    }
+
+    // Helper method to send clean HTTP responses
+    private static void sendResponse(HttpExchange exchange, int statusCode, String contentType, byte[] body) throws IOException {
+        exchange.getResponseHeaders().set("Content-Type", contentType);
+        exchange.sendResponseHeaders(statusCode, body.length);
+        try (OutputStream os = exchange.getResponseBody()) {
+            os.write(body);
+        }
+    }
+}
