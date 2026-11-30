@@ -1,4 +1,5 @@
 // kind of a constructor for the Marvel Character
+
 public abstract class MarvelCharacter implements Rank {
     private final String name;
     private final String alignment; // "hero" or "villain"

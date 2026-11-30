@@ -2,6 +2,7 @@
 // will include things like strength, speed, durability, power, combat, and intelligence
 // will use the data from the CSV file to create the stats for each character
 // will contain the methods to get the stats for each character + the method to return the overall score for each character
+
 public class PowerStats {
     private final int intelligence;
     private final int strength;
