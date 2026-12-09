@@ -4,7 +4,7 @@
 # Please follow the format of the data to ensure that the program can read the data correctly. The data should be in a CSV format and should not contain any special characters or spaces. 
 # Type,Name,Home,Intelligence,Strength,Speed,Durability,Power,Combat,CivilianName,Image,CivilianImage
 # The following is an example of the data for the character "Spider-Man":
-# Spider-Man,90,55,60,70,80,85,65,Peter Parker,Images/SpiderMan.jpg,Images/PeterParker.jpg
+# Hero,Spider-Man,90,55,60,70,80,85,65,Peter Parker,Images/SpiderMan.jpg,Images/PeterParker.jpg
 Hero,Spider-Man,Earth-616,90,75,55,74,85,65,Peter Parker,Images/SpiderMan.jpeg,Images/PeterParker.jpg
 Hero,Iron Man,Earth-616,100,85,85,100,64,70,Tony Stark,Images/IronMan.jpg,Images/TonyStark.jpg
 Hero,Captain America,Earth-616,69,55,55,60,100,80,Steve Rogers,Images/CaptainAmerica.png,Images/SteveRogers.jpg
