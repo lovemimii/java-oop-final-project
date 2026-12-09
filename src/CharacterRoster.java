@@ -61,6 +61,9 @@ public class CharacterRoster {
                 else if (alignment.equalsIgnoreCase("Villain")) {
                     characters.add(new Villain(name, "villain", home, stats, civilianName, image, civilianImage));
                 }
+                else if (alignment.equalsIgnoreCase("Anti-Hero")) {
+                    characters.add(new AntiHero(name, "Anti-Hero", home, stats, civilianName, image, civilianImage));
+                }
                 else {
                     System.err.println("Unknown alignment '" + alignment + "' at line " + (i + 1) + ": " + alignment);
                 } }

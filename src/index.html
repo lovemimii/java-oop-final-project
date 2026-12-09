@@ -38,6 +38,9 @@
     /* Villain Button */
     #villainButton { background-color: #c30010; border: 1px solid #780606; }
 
+    /* antihero Button */
+    #antiheroButton { background-color: #f0c674; border: 1px solid #b8860b; }
+
     /* All Button */
     #allButton { background-color: #f0f0f0; border: 1px solid #ccc; } 
 
@@ -66,6 +69,7 @@
     <h1>Marvel Character Stats</h1>
     <input type="button" id="heroButton" value="Hero">
     <input type="button" id="villainButton" value="Villain">
+    <input type="button" id="antiheroButton" value="Anti-Hero">
     <input type="button" id="allButton" value="All">
     <input type="search" id="searchInput" placeholder="Search hero or villain...">
   </header>
@@ -79,11 +83,12 @@
     let currentFilter = 'all';
 
     function renderCards(list) {
-    const container = document.getElementById('roster');
+      const container = document.getElementById('roster');
+      const rankedList = [...list].sort((a, b) => b.stats.totalScore - a.stats.totalScore);
 
-    container.innerHTML = list.map(c => `
-        <article class="${c.alignment}">
-            <h2 class="character-name">${c.name}</h2>
+    container.innerHTML = rankedList.map((c, index) => `
+        <article class="${c.alignment}" data-rank="${index + 1}">
+            <h2 class="character-name">#${index + 1} ${c.name}</h2>
 
             ${c.civilianName && c.civilianImage ? `
                 <img
@@ -126,7 +131,7 @@
 
         image.src = image.dataset.civilianImage;
         image.alt = image.dataset.civilianName;
-        name.textContent = image.dataset.civilianName;
+        name.textContent = `#${card.dataset.rank} ${image.dataset.civilianName}`;
 
         image.dataset.current = "civilian";
 
@@ -134,7 +139,7 @@
 
         image.src = image.dataset.heroImage;
         image.alt = image.dataset.heroName;
-        name.textContent = image.dataset.heroName;
+        name.textContent = `#${card.dataset.rank} ${image.dataset.heroName}`;
 
         image.dataset.current = "character";
       }
@@ -180,6 +185,12 @@
     // Villain Button click event
     document.getElementById('villainButton').addEventListener('click', () => {
       currentFilter = 'villain';
+      filterCharacters();
+    });
+
+    // Anti-Hero Button click event
+    document.getElementById('antiheroButton').addEventListener('click', () => {
+      currentFilter = 'anti-hero';
       filterCharacters();
     });
 
