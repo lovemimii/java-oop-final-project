@@ -11,4 +11,5 @@ Hero,Thor Odinson,Asgard,69,100,100,100,85,90,,Images/ThorOdinson.png,
 Villain,Thanos,Titan,100,100,100,100,80,95,,Images/Thanos.png,
 Villain,Loki,Jotunheim,88,63,70,100,60,75,,Images/Loki.png,
 Villain,Doctor Doom,Latveria,100,63,85,100,84,85,,Images/TheDoctorDoom.png,
-Hero,Black Widow,Earth-616,75,30,45,20,70,55,Natasha Romanoff,Images/BlackWidow.jpg,Images/NatashaRomanoff.jpg
+Hero,Black Widow,Earth-616,75,30,45,20,70,55,Natasha Romanoff,Images/BlackWidow.jpg,Images/NatashaRomanoff.png
+Anti-Hero,Deadpool,Earth-616,23,30,30,100,60,50,Wade Wilson,Images/Deadpool.jpg,Images/WadeWilson.jpg
