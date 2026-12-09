@@ -1,5 +1,6 @@
 // this will be the main class for the project and will contain the main method to run the application
 // it will create an instance of the CharacterRoster class and call the methods to get the characters and their stats
+// All code for the actual website format will be in the index.html file
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
