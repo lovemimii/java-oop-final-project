@@ -13,7 +13,14 @@ public abstract class MarvelCharacter implements Rank {
         this.stats = stats;
     }
 
-    public abstract String getAlignment();
+    public String getAlignment() {
+        return alignment;
+    }
+
+    @Override
+    public PowerStats getPowerStats() {
+        return stats;
+    }
 
     @Override
     public int getTotalScore() {

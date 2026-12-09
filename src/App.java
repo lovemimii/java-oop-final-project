@@ -15,9 +15,9 @@ public class App {
         // Load all Heroes and Villains from characters.csv via CharacterRoster
         CharacterRoster roster = new CharacterRoster();
 
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        HttpServer server = HttpServer.create(new InetSocketAddress(1234), 0);
 
-        // Route 1: Serve the HTML5 interface
+        // Serve the HTML5 interface
         server.createContext("/", exchange -> {
             try (InputStream is = App.class.getResourceAsStream("index.html")) {
                 if (is == null) {
@@ -33,23 +33,13 @@ public class App {
             }
         });
 
-        // Route 2: Serve all characters (Heroes + Villains) as JSON
+        // Serve all characters (Heroes + Villains) as JSON
         server.createContext("/api/characters", exchange -> {
             sendJsonList(exchange, roster.getAllCharacters());
         });
 
-        // Route 3: Serve only Heroes as JSON
-        server.createContext("/api/heroes", exchange -> {
-            sendJsonList(exchange, roster.getByAlignment("Hero"));
-        });
-
-        // Route 4: Serve only Villains as JSON
-        server.createContext("/api/villains", exchange -> {
-            sendJsonList(exchange, roster.getByAlignment("Villain"));
-        });
-
         server.start();
-        System.out.println("Server running! Open http://localhost:8080 in your browser");
+        System.out.println("Server running! Open http://localhost:1234 in your browser");
         System.out.println("Loaded " + roster.getAllCharacters().size() + " characters from CSV.");
     }
 

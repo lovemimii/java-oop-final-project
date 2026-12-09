@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+<head>
+  <meta charset="UTF-8">
+  <title>Marvel OOP Stats</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+     html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
+
+    body { font-family: Times New Roman, serif; color: #e34d4d; 
+    background-image: url("https://www.sideshow.com/cdn-cgi/image/height=850,quality=90,f=auto/https://www.sideshow.com/storage/product-images/910004/marvel-classics-comic-panel-wallpaper-mural_marvel_gallery_61bbecf8c69c9.jpg");
+    background-size: cover;       /* Scales image to cover the entire area */
+    background-position: center;  /* Centers the image */
+    background-repeat: no-repeat; /* Prevents the image from tiling */
+    background-attachment: fixed; /* Optional: keeps image fixed while scrolling */
+    }
+
+    .top-header {
+    background-color: #fff;
+    color: #000;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 17%;
+    }
+
+    .top-header h1 { margin: 2rem;}
+
+    .top-header input[type="button"] { padding: 0.6rem 1rem; font-size: 1rem; background-color: #93C572; border-radius: 6px; border: 1px solid #008000; cursor: pointer; }
+
+    /* Hero Button */
+    #heroButton { background-color: #93C572; border: 1px solid #008000; }
+
+    /* Villain Button */
+    #villainButton { background-color: #c30010; border: 1px solid #780606; }
+
+    /* All Button */
+    #allButton { background-color: #f0f0f0; border: 1px solid #ccc; } 
+
+    .top-header input[type="search"] { padding: 0.6rem 1rem; font-size: 1rem; border-radius: 6px; border: 1px solid #ccc; width: 260px; margin-right: 2rem; }
+
+    article { background: #fff; padding: 1.2rem; border-radius: 8px;}
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; padding: 2rem;}
+
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <h1>Marvel Character Stats</h1>
+    <input type="button" id="heroButton" value="Hero">
+    <input type="button" id="villainButton" value="Villain">
+    <input type="button" id="allButton" value="All">
+    <input type="search" id="searchInput" placeholder="Search hero or villain...">
+  </header>
+
+  <main>
+    <section id="roster" class="grid"></section>
+  </main>
+
+  <script>
+    let allCharacters = [];
+    let currentFilter = 'all';
+
+    function renderCards(list) {
+      const container = document.getElementById('roster');
+      
+      container.innerHTML = list.map(c => `
+        <article class="${c.alignment}">
+          <h2>${c.name} <span class="badge">${c.tier}</span></h2>
+          <p><strong>Role:</strong> ${c.alignment} (${c.home})</p>
+          <p><strong>Strength:</strong> ${c.stats.strength} | <strong>Intel:</strong> ${c.stats.intelligence} | <strong>Speed:</strong> ${c.stats.speed}</p>
+          <p><strong>Overall Rating:</strong> ${c.stats.totalScore}/600</p>
+        </article>
+      `).join('');
+    }
+
+    // Filter Characters by alignment and search term
+    function filterCharacters(){
+      const term = document.getElementById('searchInput').value.toLowerCase();
+
+      const filtered = allCharacters.filter(c => {
+        const matchesFilter = currentFilter === 'all' || c.alignment.toLowerCase() === currentFilter;
+        
+        const matchesSearch = c.name.toLowerCase().includes(term) || c.alignment.toLowerCase().includes(term) || c.home.toLowerCase().includes(term);
+
+        return matchesFilter && matchesSearch;
+      });
+
+      renderCards(filtered);
+    }
+
+    // Fetch data from Java server once on page load
+    fetch('/api/characters')
+      .then(res => res.json())
+      .then(data => {
+        allCharacters = data;
+        filterCharacters(); // Render all characters initially
+      })
+      .catch(error => console.error('Error fetching characters:', error));
+
+    // Hero Button click event
+    document.getElementById('heroButton').addEventListener('click', () => {
+      currentFilter = 'hero';
+      filterCharacters();
+    });
+
+    // Villain Button click event
+    document.getElementById('villainButton').addEventListener('click', () => {
+      currentFilter = 'villain';
+      filterCharacters();
+    });
+
+    // All Button click event
+    document.getElementById('allButton').addEventListener('click', () => {
+      currentFilter = 'all';
+      filterCharacters();
+    });
+
+    // Live search filter
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      filterCharacters();
+    });
+  </script>
+</body>
+</html>
