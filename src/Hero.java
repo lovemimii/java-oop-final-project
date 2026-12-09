@@ -8,6 +8,7 @@ public class Hero extends MarvelCharacter {
 
     @Override
     public String getAlignment() {
-        return "hero";
+        return "Hero";
     }
+
 }

@@ -53,8 +53,8 @@ public class PowerStats {
     }
 
     public String toJson() {
-        return String.format("{\"intelligence\": %d, \"strength\": %d, \"speed\": %d, \"durability\": %d, \"power\": %d, \"combat\": %d}",
-                intelligence, strength, speed, durability, power, combat);
+        return String.format("{\"intelligence\": %d, \"strength\": %d, \"speed\": %d, \"durability\": %d, \"power\": %d, \"combat\": %d, \"totalScore\": %d}",
+                intelligence, strength, speed, durability, power, combat, getTotalScore());
     }
 
 }
