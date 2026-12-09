@@ -38,10 +38,38 @@ public class App {
             sendJsonList(exchange, roster.getAllCharacters());
         });
 
-        server.start();
-        System.out.println("Server running! Open http://localhost:1234 in your browser");
-        System.out.println("Loaded " + roster.getAllCharacters().size() + " characters from CSV.");
-    }
+        server.createContext("/Images/", exchange -> {
+            String fileName = exchange.getRequestURI().getPath()
+            .substring("/Images/".length());
+
+            try (InputStream is = App.class.getResourceAsStream("Images/" + fileName)) {
+
+                if (is == null) {
+                    exchange.sendResponseHeaders(404, -1);
+                return;
+                }
+            byte[] imageBytes = is.readAllBytes();
+
+            exchange.getResponseHeaders().set("Content-Type", "image/jpeg");
+            exchange.sendResponseHeaders(200, imageBytes.length);
+
+            try (OutputStream os = exchange.getResponseBody()) {
+                os.write(imageBytes);
+            }
+            } catch (Exception e) {
+                e.printStackTrace();
+                exchange.sendResponseHeaders(500, -1);
+                return;
+            }
+
+    });
+
+    // Start server AFTER registering all contexts
+    server.start();
+
+    System.out.println("Server running! Open http://localhost:1234 in your browser");
+    System.out.println("Loaded " + roster.getAllCharacters().size() + " characters from CSV.");
+}
 
     // Helper method to serialize any list of MarvelCharacter objects to JSON
     private static void sendJsonList(HttpExchange exchange, List<MarvelCharacter> list) throws IOException {

@@ -34,9 +34,9 @@ public class CharacterRoster {
                 if (trimmed.isEmpty() || trimmed.startsWith("#")) continue;
 
                 try {
-                    String[] parts = trimmed.split(",");
-                    if (parts.length < 9) {
-                        System.err.println("Invalid line in CSV at line " + (i + 1) + ": expected 9 fields, got " + parts.length);
+                    String[] parts = trimmed.split(",", -1);
+                    if (parts.length < 12) {
+                        System.err.println("Invalid line in CSV at line " + (i + 1) + ": expected 12 fields, got " + parts.length);
                         continue;
                     }
 
@@ -50,13 +50,16 @@ public class CharacterRoster {
                             Integer.parseInt(parts[6].trim()), // Durability
                             Integer.parseInt(parts[7].trim()), // Power
                             Integer.parseInt(parts[8].trim()) // Combat
-                    );                
+                    );               
+                    String civilianName = parts[9].trim().isEmpty() ? null : parts[9].trim();
+                    String image = parts[10].trim().isEmpty() ? null : parts[10].trim();
+                    String civilianImage = parts[11].trim().isEmpty() ? null : parts[11].trim();
 
                 if (alignment.equalsIgnoreCase("Hero")) {
-                    characters.add(new Hero(name, "hero", home, stats));
+                    characters.add(new Hero(name, "hero", home, stats, civilianName, image, civilianImage));
                 }
                 else if (alignment.equalsIgnoreCase("Villain")) {
-                    characters.add(new Villain(name, "villian", home, stats));
+                    characters.add(new Villain(name, "villain", home, stats, civilianName, image, civilianImage));
                 }
                 else {
                     System.err.println("Unknown alignment '" + alignment + "' at line " + (i + 1) + ": " + alignment);
