@@ -46,21 +46,135 @@
 
     .top-header input[type="search"] { padding: 0.6rem 1rem; font-size: 1rem; border-radius: 6px; border: 1px solid #ccc; width: 260px; margin-right: 2rem; }
 
-    article { background: #fff; padding: 1.2rem; border-radius: 8px;}
+    .grid { 
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+      align-items: start;
+    }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; padding: 2rem;}
+    .character-card {
+      background: #20232a;
+      color: #fff;
+      padding: 1rem;
+      border: 3px solid #555;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); 
+      transition: transform 0.2s ease;
+    }
+
+    .character-card:hover {
+      transform: translateY(-5px); 
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .alignment-badge {
+      display: inline-block;
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      color: white;
+    }
+
+
+    .character-name {
+      text-align: center;
+      font-size: 1.2rem;
+      margin: 0.5rem 0 1rem;
+      text-transform: uppercase;
+    }
+
+    .character-image-container {
+      background-color: #20232a;
+      border-radius: 8px;
+      padding: 0.5rem;
+    }
 
     .character-image {
     display: block;
     width: 100%;
     height: 250px;
+    max-height: 250px;
     object-fit: contain;
     border-radius: 6px;
   }
 
-    .image-toggle { cursor: pointer;}
+  .image-toggle { cursor: pointer;}
 
-    .image-toggle:hover { opacity: 0.85; transition: opacity 0.2s ease;}
+  .image-toggle:hover { opacity: 0.85; transition: opacity 0.2s ease;}
+
+  .character-details {
+    margin: 0.5rem 0;
+  }
+
+  .power-stats {
+    padding: 0.5rem 0;
+  }
+
+  .power-stats h3 {
+    text-align: center;
+    border-bottom: 1px solid #555;
+    font-size: 1rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .stat {
+    display: grid;
+    grid-template-columns: 90px 1fr 30px;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    font-size: 0.85rem;
+  }
+
+  .stat-track {
+    height: 8px;
+    background-color: #454b55;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .stat-fill {
+    height: 10px;
+    background-color: #d64b4b;
+    border-radius: 10px;
+  }
+
+  .stat-value {
+    text-align: right;
+    font-weight: bold;
+  }
+
+  /* Hero */
+  .character-card.hero { border-color: #93C572; }
+  .character-card.hero .alignment-badge { background-color: #93C572; color: #173b1b;}
+
+  /* Villain */
+  .character-card.villain { border-color: #c30010; }
+  .character-card.villain .alignment-badge { background-color: #c30010; }
+
+  /* Anti-Hero */
+  .character-card.antihero { border-color: #f0c674; }
+  .character-card.antihero .alignment-badge { background-color: #f0c674; 
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid #777;
+    padding-top: 0.75rem;
+    margin-top: 0.5rem;
+    font-weight: bold;
+  }
+}
 
   </style>
 </head>
@@ -71,7 +185,7 @@
     <input type="button" id="villainButton" value="Villain">
     <input type="button" id="antiheroButton" value="Anti-Hero">
     <input type="button" id="allButton" value="All">
-    <input type="search" id="searchInput" placeholder="Search hero or villain...">
+    <input type="search" id="searchInput" placeholder="Search Marvel Characters...">
   </header>
 
   <main>
@@ -86,37 +200,105 @@
       const container = document.getElementById('roster');
       const rankedList = [...list].sort((a, b) => b.stats.totalScore - a.stats.totalScore);
 
-    container.innerHTML = rankedList.map((c, index) => `
-        <article class="${c.alignment}" data-rank="${index + 1}">
-            <h2 class="character-name">#${index + 1} ${c.name}</h2>
+      container.innerHTML = rankedList.map((c, index) => `
+        <article class="character-card ${c.alignment}" data-rank="${index + 1}">
 
-            ${c.civilianName && c.civilianImage ? `
-                <img
-                    class="character-image image-toggle"
-                    src="${c.image || ''}"
-                    alt="${c.name}"
-                    data-current="character"
-                    data-hero-name="${c.name}"
-                    data-civilian-name="${c.civilianName}"
-                    data-hero-image="${c.image || ''}"
-                    data-civilian-image="${c.civilianImage}"
-                >
-            ` : `
-                <img
-                    class="character-image"
-                    src="${c.image || ''}"
-                    alt="${c.name}"
-                >
-            `}
+        <div class="card-header">
+          <span class="alignment-badge">
+            ${c.alignment === 'antihero' ? 'ANTI-HERO' : c.alignment.toUpperCase()}
+          </span>
+          <span class="character-rank">RANK #${index + 1}</span>
+        </div>
 
-            <p><strong>Role:</strong> ${c.alignment} (${c.home})</p>
-            <p><strong>Strength:</strong> ${c.stats.strength} |
-               <strong>Intel:</strong> ${c.stats.intelligence} |
-               <strong>Speed:</strong> ${c.stats.speed}</p>
-            <p><strong>Overall Rating:</strong> ${c.stats.totalScore}/600</p>
-        </article>
-      `).join('');
-    }
+        <h2 class="character-name">${c.name}</h2>
+
+        <div class="character-image-container">
+          ${c.civilianName && c.civilianImage ? `
+            <img
+              class="character-image image-toggle"
+              src="${c.image}"
+              alt="${c.name}"
+              data-current="character"
+              data-hero-name="${c.name}"
+              data-civilian-name="${c.civilianName}"
+              data-hero-image="${c.image}"
+              data-civilian-image="${c.civilianImage}"
+            >
+          ` : `
+            <img 
+              class="character-image"
+              src="${c.image}"
+              alt="${c.name}"            >
+          `}
+        </div>
+
+        <div class="character-details">
+          <p><strong>Home:</strong> ${c.home}</p>
+
+          <p><strong>${getTraitLabel(c.alignment)}:</strong> ${c.traitDetail}</p>
+        </div>
+
+        <div class="power-stats">
+          <h3>POWER STATISTICS</h3>
+
+          <div class="stat">
+            <span><strong>Intelligence</strong></span>
+            <div class="stat-track">
+              <div class="stat-fill" style="width: ${c.stats.intelligence}%"></div>
+            </div>
+            <span class="stat-value">${c.stats.intelligence}</span>
+          </div>
+
+          <div class="stat">
+            <span><strong>Strength</strong></span>
+            <div class="stat-track">
+              <div class="stat-fill" style="width: ${c.stats.strength}%"></div>
+            </div>
+            <span class="stat-value">${c.stats.strength}</span>
+          </div>
+
+          <div class="stat">
+            <span><strong>Speed</strong></span>
+            <div class="stat-track">
+              <div class="stat-fill" style="width: ${c.stats.speed}%"></div>
+            </div>
+            <span class="stat-value">${c.stats.speed}</span>
+          </div>
+
+          <div class="stat">
+            <span><strong>Durability</strong></span>
+            <div class="stat-track">
+              <div class="stat-fill" style="width: ${c.stats.durability}%"></div>
+            </div>
+            <span class="stat-value">${c.stats.durability}</span>
+          </div>
+
+          <div class="stat">
+            <span><strong>Power</strong></span>
+            <div class="stat-track">
+              <div class="stat-fill" style="width: ${c.stats.power}%"></div>
+            </div>
+            <span class="stat-value">${c.stats.power}</span>
+          </div>
+
+          <div class="stat">
+            <span><strong>Combat</strong></span>
+            <div class="stat-track">
+              <div class="stat-fill" style="width: ${c.stats.combat}%"></div>
+            </div>
+            <span class="stat-value">${c.stats.combat}</span>
+          </div>
+
+        </div>
+
+        <div class="card-footer">
+          <span>Total Power Score</span>
+          <strong>${c.stats.totalScore}/600</strong>
+        </div>
+
+      </article>
+    `).join('');
+  }
 
     document.getElementById('roster').addEventListener('click', function(event) {
 
@@ -131,7 +313,7 @@
 
         image.src = image.dataset.civilianImage;
         image.alt = image.dataset.civilianName;
-        name.textContent = `#${card.dataset.rank} ${image.dataset.civilianName}`;
+        name.textContent = `${image.dataset.civilianName}`;
 
         image.dataset.current = "civilian";
 
@@ -139,11 +321,25 @@
 
         image.src = image.dataset.heroImage;
         image.alt = image.dataset.heroName;
-        name.textContent = `#${card.dataset.rank} ${image.dataset.heroName}`;
+        name.textContent = `${image.dataset.heroName}`;
 
         image.dataset.current = "character";
       }
     });    
+
+    // Function to get the appropriate label for the trait based on alignment
+    function getTraitLabel(alignment) {
+      switch (alignment.toLowerCase()) {
+        case 'hero':
+          return 'Team Alignment';
+        case 'villain':
+          return 'Threat Level';
+        case 'antihero':
+          return 'Grey Area';
+        default:
+          return 'Character Detail';
+      }
+    }
 
     // Filter Characters by alignment and search term
     function filterCharacters(){
@@ -155,7 +351,8 @@
         const matchesSearch = c.name.toLowerCase().includes(term) ||
                               c.civilianName?.toLowerCase().includes(term) ||
                               c.alignment.toLowerCase().includes(term) ||
-                              c.home.toLowerCase().includes(term);
+                              c.home?.toLowerCase().includes(term) ||
+                              c.traitDetail?.toLowerCase().includes(term);
 
         return matchesFilter && matchesSearch;
       });
@@ -190,7 +387,7 @@
 
     // Anti-Hero Button click event
     document.getElementById('antiheroButton').addEventListener('click', () => {
-      currentFilter = 'anti-hero';
+      currentFilter = 'antihero';
       filterCharacters();
     });
 
@@ -204,6 +401,7 @@
     document.getElementById('searchInput').addEventListener('input', (e) => {
       filterCharacters();
     });
+
   </script>
 </body>
 </html>

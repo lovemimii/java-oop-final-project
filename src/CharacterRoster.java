@@ -35,8 +35,8 @@ public class CharacterRoster {
 
                 try {
                     String[] parts = trimmed.split(",", -1);
-                    if (parts.length < 12) {
-                        System.err.println("Invalid line in CSV at line " + (i + 1) + ": expected 12 fields, got " + parts.length);
+                    if (parts.length < 13) {
+                        System.err.println("Invalid line in CSV at line " + (i + 1) + ": expected 13 fields, got " + parts.length);
                         continue;
                     }
 
@@ -54,15 +54,16 @@ public class CharacterRoster {
                     String civilianName = parts[9].trim().isEmpty() ? null : parts[9].trim();
                     String image = parts[10].trim().isEmpty() ? null : parts[10].trim();
                     String civilianImage = parts[11].trim().isEmpty() ? null : parts[11].trim();
+                    String traitDetail = parts.length > 12 ? parts[12].trim() : null;
 
                 if (alignment.equalsIgnoreCase("Hero")) {
-                    characters.add(new Hero(name, "hero", home, stats, civilianName, image, civilianImage));
+                    characters.add(new Hero(name, "hero", home, stats, civilianName, image, civilianImage, traitDetail));
                 }
                 else if (alignment.equalsIgnoreCase("Villain")) {
-                    characters.add(new Villain(name, "villain", home, stats, civilianName, image, civilianImage));
+                    characters.add(new Villain(name, "villain", home, stats, civilianName, image, civilianImage, traitDetail));
                 }
-                else if (alignment.equalsIgnoreCase("Anti-Hero")) {
-                    characters.add(new AntiHero(name, "Anti-Hero", home, stats, civilianName, image, civilianImage));
+                else if (alignment.equalsIgnoreCase("antihero")) {
+                    characters.add(new AntiHero(name, "antihero", home, stats, civilianName, image, civilianImage, traitDetail));
                 }
                 else {
                     System.err.println("Unknown alignment '" + alignment + "' at line " + (i + 1) + ": " + alignment);

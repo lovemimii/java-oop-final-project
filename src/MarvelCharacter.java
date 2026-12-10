@@ -39,19 +39,22 @@ public abstract class MarvelCharacter implements Rank {
         return civilianImage;
     }
 
+    public abstract String getTraitDetail();
+
     @Override
     public int getTotalScore() {
         return stats.getTotalScore();
     }
 
     public String toJson() {
-        return String.format("{\"name\": \"%s\", \"alignment\": \"%s\", \"home\": \"%s\", \"stats\": %s, \"civilianName\": %s, \"image\": \"%s\", \"civilianImage\": %s}",
+        return String.format("{\"name\": \"%s\", \"alignment\": \"%s\", \"home\": \"%s\", \"stats\": %s, \"civilianName\": %s, \"image\": \"%s\", \"civilianImage\": %s, \"traitDetail\": %s}",
                 name,
                 getAlignment(),
                 home,
                 stats.toJson(),
                 civilianName == null ? "null" : "\"" + civilianName + "\"",
                 image == null ? "null" : image,
-                civilianImage == null ? "null" : "\"" + civilianImage + "\"");
+                civilianImage == null ? "null" : "\"" + civilianImage + "\"",
+                getTraitDetail() == null ? "null" : "\"" + getTraitDetail() + "\"");
     }
 }
