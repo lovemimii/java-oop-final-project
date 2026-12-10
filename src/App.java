@@ -33,7 +33,7 @@ public class App {
             }
         });
 
-        // Serve all characters (Heroes + Villains) as JSON
+        // Serve all characters (Heroes + Villains + Anti-Heros) as JSON
         server.createContext("/api/characters", exchange -> {
             sendJsonList(exchange, roster.getAllCharacters());
         });

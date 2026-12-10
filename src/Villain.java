@@ -2,7 +2,7 @@
 // not necessary to have this but in case we want to separate the heroes from the villians
 
 public class Villain extends MarvelCharacter {
-    private final String threatLevel; // optional, can be null
+    private final String threatLevel;
 
     // Constructor for the Villain class
     public Villain(String name, String alignment, String home, PowerStats stats, String civilianName, String image, String civilianImage, String threatLevel) {

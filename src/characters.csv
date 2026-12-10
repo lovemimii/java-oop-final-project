@@ -1,7 +1,7 @@
 # This file will contain the data for the characters in the Marvel Universe. It will be used to create the character objects in the program.
 # Please note that the data is not real and is only for demonstration purposes. The data is not accurate and should not be used for any other purpose than to demonstrate the functionality of the program.
 # Please follow the format of the data to ensure that the program can read the data correctly. The data should be in a CSV format and should not contain any special characters or spaces. 
-# Type,Name,Home,Intelligence,Strength,Speed,Durability,Power,Combat,CivilianName,Image,CivilianImage,traitDetail
+# Alignment,Name,Home,Intelligence,Strength,Speed,Durability,Power,Combat,CivilianName,Image,CivilianImage,traitDetail
 # 'traitDetail' is an optional field that can be used to provide additional information about the character. It can be left blank if not applicable.
 # 'traitDetail' can be used to provide information about the character's team alignment, grey area, or threat level. For example, a hero can have a team alignment of "Avengers", an anti-hero can have a grey area of "Shifting Allegiances", and a villain can have a threat level of "Omega-Level Threat".
 # The following is an example of the data for the character "Spider-Man":

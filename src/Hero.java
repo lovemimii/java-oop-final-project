@@ -2,7 +2,7 @@
 // not necessary to have this but in case we want to separate the heroes from the villians
 
 public class Hero extends MarvelCharacter {
-    private final String teamAlignment; // optional, can be null
+    private final String teamAlignment;
 
     // Constructor for the Hero class
     public Hero(String name, String alignment, String home, PowerStats stats, String civilianName, String image, String civilianImage, String teamAlignment) {

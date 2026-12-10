@@ -2,7 +2,7 @@
 // not necessary to have this but in case we want to separate the heroes from the villians
 
 public class AntiHero extends MarvelCharacter {
-    private final String greyArea; // optional, can be null
+    private final String greyArea;
 
     // Constructor for the AntiHero class
     public AntiHero(String name, String alignment, String home, PowerStats stats, String civilianName, String image, String civilianImage, String greyArea) {
